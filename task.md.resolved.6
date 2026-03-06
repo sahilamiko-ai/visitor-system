@@ -1,0 +1,42 @@
+# Police Visitor Management System Tasks
+
+## 1. Project Setup
+- [x] Initialize Flask project structure
+- [x] Setup virtual environment and install dependencies (Flask, Flask-SQLAlchemy, Flask-Login, Flask-Bcrypt, Werkzeug)
+
+## 2. Database & Models
+- [x] Configure SQLite database
+- [x] Create [User](file:///C:/Users/M%20I%20C%20R%20O%20S%20P%20A%20C%20E/.gemini/antigravity/scratch/police_visitor_system/models.py#5-19) model (admin/reception roles)
+- [x] Create [Visitor](file:///C:/Users/M%20I%20C%20R%20O%20S%20P%20A%20C%20E/.gemini/antigravity/scratch/police_visitor_system/models.py#20-32) model
+- [x] Initialize database on startup (`db.create_all()`)
+
+## 3. Authentication & Security
+- [x] Implement Admin login (`/admin/login`)
+- [x] Implement Reception login (`/reception/login`)
+- [x] Remove general login page
+- [x] Ensure role-based access control (Admin cannot access Reception features and vice versa)
+
+## 4. Admin Features
+- [x] Admin Dashboard UI (Dark blue + white theme)
+- [x] User Management (Register, Edit, Delete, View profiles)
+- [x] Police Rank Dropdown in registration
+- [x] Visitor Reports (View all, Generate, Export)
+- [x] System Settings (Upload/Change system logo)
+- [x] Ensure Admin has access to modify system data
+
+## 5. Reception Features
+- [x] Reception Dashboard UI (Light blue + white theme)
+- [x] Visitor Registration form
+- [x] Search & Print visitor records
+- [x] Generate visitor reports (Reception specific)
+- [x] User Profile Page (View profile picture, details)
+
+## 6. UI/UX & Logo Integration
+- [x] Setup Bootstrap and custom CSS
+- [x] Integrate Police logo as main system logo, dashboard logo, login page logo, header logo
+- [x] Add transparent watermark logo to all login pages
+
+## 7. Testing & Verification
+- [/] Verify complete separation of Admin and Reception systems
+- [/] Verify no SQLAlchemy errors or missing columns
+- [/] Run application using `python app.py` on localhost

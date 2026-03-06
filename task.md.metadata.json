@@ -1,0 +1,5 @@
+{
+  "artifactType":  "ARTIFACT_TYPE_TASK",
+  "summary":  "Initial task breakdown for the Police Visitor Management System. Includes creating the basic structure, database models, admin and reception routes, templates, and testing.",
+  "updatedAt":  "2026-03-05T21:16:06.532016100Z"
+}

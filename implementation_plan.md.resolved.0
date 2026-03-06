@@ -1,0 +1,72 @@
+# Police Visitor Management System Implementation Plan
+
+## Goal Description
+Build a professional, secure, and error-free Police Visitor Management System using Flask and SQLite. The system will feature completely separate Admin and Reception portals with distinct URLs, UIs, and functionalities. It will use a provided Police logo and enforce strict role-based access control.
+
+## Proposed Changes
+
+### Project Structure (C:\Users\M I C R O S P A C E\.gemini\antigravity\scratch\police_visitor_system)
+
+#### [NEW] `app.py`
+The main application file. Configures Flask, SQLAlchemy, Flask-Login, registers blueprints, and ensures tables are created with `db.create_all()` inside app context before the first request.
+
+#### [NEW] `models.py`
+Contains the database schema using SQLAlchemy:
+- `User`: id, username, email, password_hash, full_name, force_number, police_rank, phone_number, profile_picture, role (admin/reception), is_active, created_at, updated_at.
+- `Visitor`: id, visitor_name, phone_number, id_number, person_visiting, office, purpose_of_visit, check_in_time, check_out_time, registered_by_id.
+
+#### [NEW] `extensions.py`
+To avoid circular imports, initializes `db`, `login_manager`, and `bcrypt`.
+
+#### [NEW] `utils.py`
+Helper functions for handling file uploads (logos, profile pictures), decorators for role-based access control (e.g., `admin_required`, `reception_required`).
+
+#### [NEW] `routes/admin.py`
+Blueprint for Admin routes:
+- `/admin/login`
+- `/admin/dashboard`
+- `/admin/users/...`
+- `/admin/visitors/...`
+- `/admin/settings`
+
+#### [NEW] `routes/reception.py`
+Blueprint for Reception routes:
+- `/reception/login`
+- `/reception/dashboard`
+- `/reception/visitor/register`
+- `/reception/visitor/search`
+- `/reception/profile`
+
+#### [NEW] `static/css/styles.css`
+Custom CSS for Admin (Dark blue + white) and Reception (Light blue + white) themes, watermark styles, profile avatar styles.
+
+#### [NEW] `static/uploads/`
+Directory to store uploaded profile pictures and system logos. Will populate the initial logo from user's Downloads folder if possible.
+
+#### [NEW] `templates/base_admin.html`
+Base layout for admin system.
+
+#### [NEW] `templates/base_reception.html`
+Base layout for reception system.
+
+#### [NEW] `templates/admin/`
+Admin specific templates (login, dashboard, user management, settings).
+
+#### [NEW] `templates/reception/`
+Reception specific templates (login, dashboard, visitor registration, profile).
+
+## Verification Plan
+
+### Automated Tests
+- Run `python app.py` to ensure it starts without errors.
+- Check console logs to verify that `db.create_all()` executes without SQLAlchemy errors.
+
+### Manual Verification
+1. Access `/admin/login` and verify watermark logo and lack of Reception links.
+2. Access `/reception/login` and verify watermark logo and lack of Admin links.
+3. Login as Admin, verify dashboard color scheme (Dark blue + white), create a new Reception user, assign police rank, and upload a profile picture.
+4. Login as the newly created Reception user, verify dashboard color scheme (Light blue + white).
+5. Attempt to access `/admin/dashboard` as Reception user to verify role-based security.
+6. Register a visitor as Reception user.
+7. Login back as Admin to verify the visitor data is visible in Admin reports.
+8. Upload a new logo from Admin settings and verify it changes globally across the application.

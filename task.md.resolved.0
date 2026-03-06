@@ -1,0 +1,42 @@
+# Police Visitor Management System Tasks
+
+## 1. Project Setup
+- [ ] Initialize Flask project structure
+- [ ] Setup virtual environment and install dependencies (Flask, Flask-SQLAlchemy, Flask-Login, Flask-Bcrypt, Werkzeug)
+
+## 2. Database & Models
+- [ ] Configure SQLite database
+- [ ] Create `User` model (admin/reception roles)
+- [ ] Create `Visitor` model
+- [ ] Initialize database on startup (`db.create_all()`)
+
+## 3. Authentication & Security
+- [ ] Implement Admin login (`/admin/login`)
+- [ ] Implement Reception login (`/reception/login`)
+- [ ] Remove general login page
+- [ ] Ensure role-based access control (Admin cannot access Reception features and vice versa)
+
+## 4. Admin Features
+- [ ] Admin Dashboard UI (Dark blue + white theme)
+- [ ] User Management (Register, Edit, Delete, View profiles)
+- [ ] Police Rank Dropdown in registration
+- [ ] Visitor Reports (View all, Generate, Export)
+- [ ] System Settings (Upload/Change system logo)
+- [ ] Ensure Admin has access to modify system data
+
+## 5. Reception Features
+- [ ] Reception Dashboard UI (Light blue + white theme)
+- [ ] Visitor Registration form
+- [ ] Search & Print visitor records
+- [ ] Generate visitor reports (Reception specific)
+- [ ] User Profile Page (View profile picture, details)
+
+## 6. UI/UX & Logo Integration
+- [ ] Setup Bootstrap and custom CSS
+- [ ] Integrate Police logo as main system logo, dashboard logo, login page logo, header logo
+- [ ] Add transparent watermark logo to all login pages
+
+## 7. Testing & Verification
+- [ ] Verify complete separation of Admin and Reception systems
+- [ ] Verify no SQLAlchemy errors or missing columns
+- [ ] Run application using `python app.py` on localhost

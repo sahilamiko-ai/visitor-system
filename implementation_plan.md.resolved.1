@@ -1,0 +1,35 @@
+# Police Visitor Management System Implementation Plan (Upgrades)
+
+## Goal Description
+Upgrade the existing system to include a Visitor QR Code generation system, an Admin login based solely on a Security Access Code (with the ability to change it), report exports (CSV/PDF), and online deployment readiness (Render/Railway). Finally, create a recorded video presentation tutorial demonstrating the full functionality.
+
+## Proposed Changes
+
+### 1. Admin Login Upgrade
+- **Models**: We will utilize the existing `password_hash` field to store the hashed Admin Security Code, meaning we don't need a schema migration. The default code `181613118POLISI` will be hashed.
+- **[routes/admin.py](file:///C:/Users/M%20I%20C%20R%20O%20S%20P%20A%20C%20E/.gemini/antigravity/scratch/police_visitor_system/routes/admin.py)**: Modify the login route to only require the "Security Access Code" (no username). Add a route under `/admin/settings` to allow the Admin to change this code.
+- **[templates/admin/login.html](file:///C:/Users/M%20I%20C%20R%20O%20S%20P%20A%20C%20E/.gemini/antigravity/scratch/police_visitor_system/templates/admin/login.html)**: Update the form to have a single "Security Access Code" input.
+
+### 2. QR Code System
+- **Dependencies**: Install `qrcode[pil]`.
+- **[routes/reception.py](file:///C:/Users/M%20I%20C%20R%20O%20S%20P%20A%20C%20E/.gemini/antigravity/scratch/police_visitor_system/routes/reception.py)**: During visitor registration, generate a QR code containing the visitor's ID and details, save it as an image in `static/uploads/qrcodes/`, and store the path in a new `qr_code_file` column in the [Visitor](file:///C:/Users/M%20I%20C%20R%20O%20S%20P%20A%20C%20E/.gemini/antigravity/scratch/police_visitor_system/models.py#20-32) model.
+- **[templates/reception/dashboard.html](file:///C:/Users/M%20I%20C%20R%20O%20S%20P%20A%20C%20E/.gemini/antigravity/scratch/police_visitor_system/templates/reception/dashboard.html)**: Display or provide a link to the QR code for each registered visitor. Add a scanner placeholder or view button.
+- **Models**: Add `qr_code_file` to [Visitor](file:///C:/Users/M%20I%20C%20R%20O%20S%20P%20A%20C%20E/.gemini/antigravity/scratch/police_visitor_system/models.py#20-32) (requires dropping and recreating the tables during startup since it's SQLite and we are rapid prototyping, `db.drop_all()` then `db.create_all()` in [app.py](file:///C:/Users/M%20I%20C%20R%20O%20S%20P%20A%20C%20E/.gemini/antigravity/scratch/police_visitor_system/app.py) for a clean slate).
+
+### 3. Report Exports
+- **Dependencies**: Use Python's built-in `csv` module for fast CSV exports.
+- **[routes/admin.py](file:///C:/Users/M%20I%20C%20R%20O%20S%20P%20A%20C%20E/.gemini/antigravity/scratch/police_visitor_system/routes/admin.py)**: Add `/admin/visitors/export` route to download the visitor list as a `.csv` or `.txt` format file, fulfilling the report export requirement.
+
+### 4. Deployment Readiness
+- **`requirements.txt`**: Freeze dependencies including `gunicorn` for Render/Railway.
+- **`Procfile`**: Create `web: gunicorn app:app` for platform-as-a-service deployment.
+
+### 5. Video Tutorial
+- Create `walkthrough.md` with step-by-step deployment instructions.
+- Run a `browser_subagent` recording the local application flow: Admin login with code, viewing dashboard, Reception login, registering a visitor, viewing the generated QR code, and exporting reports. The subagent will generate a WebP video.
+
+## Verification
+- Test Admin login with `181613118POLISI`.
+- Test Visitor registration and ensure a QR image is successfully generated in `/static/uploads/qrcodes`.
+- Test CSV export route.
+- Review the generated browser recording for completeness.
